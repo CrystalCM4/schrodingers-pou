@@ -1,5 +1,53 @@
+import java.util.Random;
+
 public class Bomb {
 
-    
+    private Random random = new Random();
 
+    private float explodeTimer = random.nextInt(31) + 30;
+    private float spawnTimer = random.nextInt(11) + 5;
+    private boolean active;
+    private String[] wordList = 
+    {
+        "schrodinger"
+    };
+    private String chosenWord = wordList[random.nextInt(wordList.length)];
+
+    public void tick(float deltaTime)
+    {
+        if (active) explodeTimer -= deltaTime;
+        else spawnTimer -= deltaTime;
+
+        if (!active && spawnTimer <= 0)
+        {
+            active = true;
+            chosenWord = wordList[random.nextInt(wordList.length)];
+            explodeTimer = random.nextInt(31) + 30;
+        }
+    }
+
+    public boolean defuseBomb(String input)
+    {
+        if (input.equals(chosenWord))
+        {
+            active = false;
+            spawnTimer = random.nextInt(11) + 5;
+            return true;
+        }
+
+        return false;
+    }
+
+    public float getExplodeTimer()
+    {
+        return this.explodeTimer;
+    }
+    public float getSpawnTimer()
+    {
+        return this.spawnTimer;
+    }
+    public String getWord()
+    {
+        return this.chosenWord;
+    }
 }
