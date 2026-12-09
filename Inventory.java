@@ -30,14 +30,14 @@ public class Inventory implements InputTaker {
             {
                 Item item = inventoryList.get(i);
 
-                System.out.println((i + 1) + ". " + item[i].getName() + " (" 
-                    + item[i].getFoodStat() + " Food, " + item[i].getBathStat() + " Bath, "
-                    + item[i].getFunStat() + " Fun)");
+                System.out.println((i + 1) + ". " + item.getName() + " (" 
+                    + item.getFoodStat() + " Food, " + item.getBathStat() + " Bath, "
+                    + item.getFunStat() + " Fun)");
             }
         }
     }
 
-    public void useItem(String input)
+    public boolean useItem(String input)
     {
         int choice;
         try
@@ -50,7 +50,7 @@ public class Inventory implements InputTaker {
         }
         
         if (choice < 0 || choice >= inventoryList.size()) return false;
-        Item item = inventoryList[choice];
+        Item item = inventoryList.get(choice);
 
         Pet.reference.setHunger(Pet.reference.getHunger() + item.getFoodStat());
         Pet.reference.setCleanliness(Pet.reference.getCleanliness() + item.getBathStat());
@@ -68,7 +68,7 @@ public class Inventory implements InputTaker {
     {
         this.wallet += n;
     }
-    public void getInventorySize()
+    public int getInventorySize()
     {
         return this.inventoryList.size();
     }
