@@ -4,13 +4,22 @@ public class Bomb implements InputTaker {
 
     private Random random = new Random();
 
-    private float explodeTimer = random.nextInt(31) + 30;
+    private float explodeTimer = random.nextInt(11) + 10;
     private float spawnTimer = random.nextInt(11) + 5;
     private boolean active;
     private String[] wordList = 
     {
+        "pou",
         "schrodinger",
-        "random"
+        "/summon fireball ~ ~ ~ {ExplosionPower:2}",
+        "execute at @e[type = player] run summon tnt",
+        "nuclear reaction",
+        "oppenheimer",
+        "cut the green wire",
+        "cut the red wire",
+        "cut the yellow wire",
+        "cut the chartreuse wire",
+        "3.14159265358979"
     };
     private String chosenWord = wordList[random.nextInt(wordList.length)];
 
