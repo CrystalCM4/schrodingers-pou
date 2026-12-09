@@ -9,9 +9,17 @@ public class Bomb implements InputTaker {
     private boolean active;
     private String[] wordList = 
     {
-        "schrodinger"
+        "schrodinger",
+        "random"
     };
     private String chosenWord = wordList[random.nextInt(wordList.length)];
+
+    public static Bomb reference;
+    public Bomb()
+    {
+        reference = this;
+    }
+
 
     public void tick(float deltaTime)
     {

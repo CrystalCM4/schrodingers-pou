@@ -15,6 +15,12 @@ public class Pet {
 
     private Random random = new Random();
 
+    public static Pet reference;
+    public Pet()
+    {
+       reference = this;  
+    }
+
     public void tick(float deltaTime)
     {
         hungerTimer += deltaTime;

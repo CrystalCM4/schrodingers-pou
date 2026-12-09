@@ -6,54 +6,76 @@ public class Shop implements InputTaker {
         new Item("Orange Juice", 15, 2, 0, 1),
         new Item("Soap", 20, 0, 5, 0),
         new Item("Toothpaste", 15, 1, 3, -1),
-        new Item("Camera", 30, 0, 0, 8)
+        new Item("Camera", 30, 0, 0, 8),
         new Item("Ball", 15, -1, -1, 5)
     };
 
-    private InventoryMenu inventory;
+    public static Shop reference;
+    public Shop()
+    {
+        reference = this;
+    }
 
     private void openShop()
     {
+        System.out.println("Wallet: " + Inventory.reference.getWallet() + " coins");
+
         for (int i = 0; i < fullItemList.length; i ++)
         {
-            int itemNum = i + 1;
-            //print itemNum + ". " + fullItemList[i].getName() + " (+" 
-            //+ fullItemList[i].getFoodStat() + " Food, " + fullItemList[i].getBathStat() + " Bath, "
-            //+ fullItemList[i].getFunStat() + " Fun) " + fullItemList[i].getCost() + " coins";
+            System.out.println((i + 1) + ". " + fullItemList[i].getName() + " (" 
+                + fullItemList[i].getFoodStat() + " Food, " + fullItemList[i].getBathStat() + " Bath, "
+                + fullItemList[i].getFunStat() + " Fun) " + fullItemList[i].getCost() + " coins");
         }
     }
 
-    private void closeShop()
+    private boolean buyItem(String input)
     {
+        if (Inventory.reference.getInventorySize() >= 5)
+        {
+            System.out.println("Inventory full. You can only have 5 items.");
+            return false;
+        }
+        else 
+        {
+            int choice;
+            try
+            {
+                choice = Integer.parseInt(input) - 1;
+            }
+            catch (NumberFormatException e)
+            {
+                return false;
+            }
+            
+            if (choice < 0 || choice >= fullItemList.length)
+            {
+                System.out.println("Invalid selection.");
+                return false;
+            }
+            Item item = fullItemList[choice];
 
+            if (Inventory.reference.getWallet() >= item.getCost())
+            {
+                Inventory.reference.addWallet(-item.getCost());
+                Inventory.reference.addToInventory(item);
+                System.out.println("Successfully purchased " + item.getName() + ".");
+                return true;
+            }
+            else
+            {
+                System.out.println("Not enough coins.");
+                return false;
+            }
+        }
     }
 
-    private void buyItem(String input)
-    {
-        int choice = Integer.parseInt(input) - 1;
-        
-        if (choice < 0 || choice >= fullItemList.length) return;
-        Item item = fullItemList[choice];
-
-        if (inventory.getWallet() >= item.getCost)
-        {
-            inventory.addWallet(-item.getCost());
-            inventory.addToInventory(item);
-            //print "Successfully purchased " + item.getName() + ".";
-        }
-        else
-        {
-            //print "Not enough coins."
-        }
-    }
-    
     @Override
     public void displayMenu() {
-        System.out.println("Shop");
+        openShop();
     }
 
     @Override
     public boolean handleInput(String newInput) {
-        return false;
+        return !buyItem(newInput);
     }
 }
