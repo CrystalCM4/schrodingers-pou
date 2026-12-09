@@ -1,6 +1,6 @@
 import java.util.Random;
 
-public class Bomb {
+public class Bomb implements InputTaker {
 
     private Random random = new Random();
 
@@ -50,4 +50,17 @@ public class Bomb {
     {
         return this.chosenWord;
     }
+
+    
+    @Override
+    public void displayMenu() {
+        System.out.println("Bomb");
+    }
+
+    @Override
+    public boolean handleInput(String newInput)
+    {
+        return defuseBomb(newInput);
+    }
+    
 }

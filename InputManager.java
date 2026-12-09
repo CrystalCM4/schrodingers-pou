@@ -1,70 +1,55 @@
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Scanner;
 
 public class InputManager {
 
-    private static final Scanner input = new Scanner(System.in);
+    private final Scanner input = new Scanner(System.in);
+    private final DefaultScreen defaultScreen = new DefaultScreen();
 
-    DisplayManager displayerManager;
-    //References to other classes
-    //Reference to active screen (default or the menus)
+    private InputTaker currentInputTaker = defaultScreen;
 
     public static void main(String[] args) {
-        InputManager manager = new InputManager();
-        manager.runGame();
+        new InputManager().runGame();
     }
 
     public void runGame() {
+        boolean running = true;
 
-        displayerManager = new DisplayManager();
+        while (running) {
+            
+            clearScreen();
+            currentInputTaker.displayMenu();
 
-        int choice;
-
-        do {
-            displayerManager.clearScreen();
-            displayerManager.showStandardScreen();
-
-            choice = readInt();
-
-            switch (choice) {
-                case 1:
-                    
-                    break;
-                case 2:
-                    
-                    break;
-                case 3:
-                    
-                    break;
-                case 4:
+            if (currentInputTaker == defaultScreen) {
+                boolean inputHandled = currentInputTaker.handleInput(readInput());
+                if (!inputHandled) {
+                    //Currently just redraws the screen with no error report
+                } else if (defaultScreen.shouldExit()) {
                     System.out.println("Thank you for using Schrodingers Pou!");
-                    break;
-                default:
-                    System.out.println("Invalid choice....Press enter to go back to the Main Window");
-                    pause();
+                    running = false;
+                } else if (defaultScreen.getSelectedInputTaker() != null) {
+                    currentInputTaker = defaultScreen.getSelectedInputTaker();
+                }
+            } else {
+                System.out.print("Enter input (or Back to return to the main menu): ");
+                String nextInput = readInput();
+                if ("Back".equalsIgnoreCase(nextInput)) {
+                    currentInputTaker = defaultScreen;
+                } else if (!currentInputTaker.handleInput(nextInput)) {
+                    System.out.println("The selected object did not handle that input.");
+                }
             }
-
-        } while (choice != 4);
+        }
 
         input.close();
     }
 
-    // Read user input
-    private static int readInt() {
-        while (!input.hasNextInt()) {
-            System.out.print("Please enter a valid number: ");
-            input.nextLine();
-        }
-
-        int number = input.nextInt();
-        input.nextLine();
-        return number;
+    private String readInput() {
+        return input.nextLine().trim();
     }
 
-    // Return to the main menu when Enter is pressed
-    private static void pause() {
-        
-        input.nextLine();
+    private void clearScreen() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
+
 }
