@@ -2,9 +2,9 @@ import java.util.Random;
 
 public class Pet {
     
-    private int hunger;
-    private int cleanliness;
-    private int happiness;
+    private int hunger = 30;
+    private int cleanliness = 30;
+    private int happiness = 30;
     private int petAmount;
     private boolean petting;
 
@@ -37,6 +37,15 @@ public class Pet {
         {
             happiness -= random.nextInt(6);
             happinessTimer -= tickTime;
+        }
+
+        hunger = Math.max(0, Math.min(30, hunger));
+        cleanliness = Math.max(0, Math.min(30, cleanliness));
+        happiness = Math.max(0, Math.min(30, happiness));
+
+        if (hunger == 0 || cleanliness == 0 || happiness == 0)
+        {
+            //game over
         }
     }
 
